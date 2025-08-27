@@ -16,7 +16,7 @@
     <!-- Define your gradient here - use online tools to find a gradient matching your branding-->
     <style>
         .gradient {
-            background: linear-gradient(90deg, #d53369 0%, #daae51 100%);
+            background: linear-gradient(90deg, #a12a2a 0%, #a12a2a 100%);
         }
     </style>
 </head>
@@ -49,7 +49,7 @@
                     </li>
                 </ul>
                 <a href="login.php">
-                    <button id="navAction" class="mx-auto lg:mx-0 bg-primary text-white font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                    <button id="navAction" class="mx-auto lg:mx-0 bg-[#a12a2a] text-white font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                         Espace Agent
                     </button>
                 </a>
