@@ -70,7 +70,7 @@
                 <p class="leading-normal text-2xl mb-8">
                     Votre partenaire de confiance pour des solutions financières innovantes.
                 </p>
-                <a href="#" class="bg-white hover:cursor-pointer text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                <a href="login.php" class="z-50 bg-white hover:cursor-pointer text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                     Vous êtes agent ? Accédez à votre espace
                 </a>
             </div>
@@ -268,68 +268,61 @@
     <!-- Fin Section Call To Action -->
 
     <!-- Debut Section Footer -->
-    <footer class="bg-white">
-        <div class="container mx-auto px-8">
+    <footer class="bg-white px-6">
+        <div class="container mx-auto">
             <div class="w-full flex flex-col md:flex-row py-6">
                 <div class="flex-1 mb-6 text-black">
-                    <img src="./images/equity-bank-logo-removebg-preview.png" alt="Logo de l'Equity BCDC" class="w-30 h-20">
+                    <a class="no-underline hover:no-underline font-bold text-2xl lg:text-4xl text-black" href="#">
+                        <img src="./images/equity-bank-logo-removebg-preview.png" alt="Logo de l'Equity BCDC" class="w-30 h-20">
+                    </a>
                 </div>
                 <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Links</p>
+                    <p class="uppercase text-gray-500 md:mb-6">Liens Utiles</p>
                     <ul class="list-reset mb-6">
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">FAQ</a>
+                            <a href="index.php" class="no-underline hover:underline text-gray-800">Accueil</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Help</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Nos Services</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Support</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">A Propos</a>
                         </li>
                     </ul>
                 </div>
                 <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Legal</p>
+                    <p class="uppercase text-gray-500 md:mb-6">Entreprise</p>
                     <ul class="list-reset mb-6">
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Terms</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Carrières</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Privacy</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Presse</a>
+                        </li>
+                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+                            <a href="#" class="no-underline hover:underline text-gray-800">Contact</a>
                         </li>
                     </ul>
                 </div>
                 <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Social</p>
+                    <p class="uppercase text-gray-500 md:mb-6">Réseaux Sociaux</p>
                     <ul class="list-reset mb-6">
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Facebook</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Facebook</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Linkedin</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">LinkedIn</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Twitter</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Company</p>
-                    <ul class="list-reset mb-6">
-                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Official Blog</a>
-                        </li>
-                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">About Us</a>
-                        </li>
-                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Contact</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Twitter</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </div>
-        <a href="https://www.freepik.com/free-photos-vectors/background" class="text-gray-500">Background vector created by freepik - www.freepik.com</a>
+        <div class="text-center py-4 text-gray-500">
+            <p>© 2025 Equity BCDC. Tous droits réservés.</p>
+        </div>
     </footer>
     <!-- Fin Section Footer -->
 
