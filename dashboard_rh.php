@@ -7,6 +7,10 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true || $_SESSI
     exit();
 }
 
+// On récupère le paramètre "tab" de l'URL
+$active_tab = isset($_GET['tab']) ? $_GET['tab'] : 'demandes';
+
+
 $username = $_SESSION['nom_utilisateur'];
 $role = $_SESSION['role'];
 
@@ -46,7 +50,7 @@ if (isset($_SESSION['message_succes'])) {
 <body class="bg-gray-100 dark:bg-gray-900">
     <aside id="default-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0" aria-label="Sidebar">
         <div class="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
-            <a href="#" class="flex items-center ps-2.5 mb-5">
+            <a href="index.php" class="flex items-center ps-2.5 mb-5">
                 <img src="./images/equity-bank-logo-removebg-preview.png" class="h-14 me-3 sm:h-20" alt="Equity BCDC Logo" />
             </a>
             <ul class="space-y-2 font-medium">
@@ -57,6 +61,14 @@ if (isset($_SESSION['message_succes'])) {
                             <path d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z" />
                         </svg>
                         <span class="ms-3">Demandes à valider</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="dashboard_rh.php?tab=candidatures" class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group <?php echo ($active_tab === 'candidatures') ? 'bg-gray-200 dark:bg-gray-700' : ''; ?>">
+                        <svg class="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+                            <path d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
+                        </svg>
+                        <span class="flex-1 ms-3 whitespace-nowrap">Candidatures</span>
                     </a>
                 </li>
                 <li>
@@ -81,61 +93,69 @@ if (isset($_SESSION['message_succes'])) {
 
             <?php echo $message; ?>
 
-            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Demandes de recrutement à valider</h2>
+            <?php if ($active_tab === 'demandes'): ?>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Demandes de recrutement à valider</h2>
 
-            <div class="overflow-x-auto">
-                <table class="min-w-full bg-white dark:bg-gray-800">
-                    <thead>
-                        <tr>
-                            <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Département</th>
-                            <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Poste</th>
-                            <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Nombre</th>
-                            <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Description</th>
-                            <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Statut</th>
-                            <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php
-                        try {
-                            // On récupère les demandes avec le statut 'En attente RH' avec les departements via l'ID de l'agent
-                            $sql = "SELECT demande_recrutement.*, departement.nom_departement AS nom_departement
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white dark:bg-gray-800">
+                        <thead>
+                            <tr>
+                                <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Département</th>
+                                <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Poste</th>
+                                <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Nombre</th>
+                                <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Description</th>
+                                <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Statut</th>
+                                <th class="py-2 px-4 border-b dark:border-gray-700 text-gray-700 dark:text-gray-300">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            try {
+                                // On récupère les demandes avec le statut 'En attente RH' avec les departements via l'ID de l'agent
+                                $sql = "SELECT demande_recrutement.*, departement.nom_departement AS nom_departement
                                     FROM demande_recrutement
                                     JOIN agent ON demande_recrutement.id_agent_createur = agent.id_agent
                                     JOIN departement ON agent.id_departement = departement.id_departement
                                     WHERE demande_recrutement.statut = 'En attente RH'
                                     ORDER BY demande_recrutement.date_creation DESC";
-                            $stmt = $pdo->prepare($sql);
-                            $stmt->execute();
-                            $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                                $stmt = $pdo->prepare($sql);
+                                $stmt->execute();
+                                $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                            if ($demandes) {
-                                foreach ($demandes as $demande) {
-                                    echo '<tr class="dark:text-gray-200">';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . htmlspecialchars($demande['nom_departement']) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . htmlspecialchars($demande['poste_recherche']) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . htmlspecialchars($demande['nombre_personnes']) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . nl2br(htmlspecialchars($demande['description'])) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center"><span class="py-1 px-3 rounded-full text-sm bg-yellow-200 text-yellow-800">' . htmlspecialchars($demande['statut']) . '</span></td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">';
-                                    echo '<form action="traitement_demande_rh.php" method="POST" class="inline-block">';
-                                    echo '<input type="hidden" name="id_demande" value="' . $demande['id_demande'] . '">';
-                                    echo '<button type="submit" name="action" value="valider" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1 px-3 rounded-full text-sm transition-colors duration-300 mr-2">Valider</button>';
-                                    echo '<button type="submit" name="action" value="rejeter" class="bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-3 rounded-full text-sm transition-colors duration-300">Rejeter</button>';
-                                    echo '</form>';
-                                    echo '</td>';
-                                    echo '</tr>';
+                                if ($demandes) {
+                                    foreach ($demandes as $demande) {
+                                        echo '<tr class="dark:text-gray-200">';
+                                        echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . htmlspecialchars($demande['nom_departement']) . '</td>';
+                                        echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . htmlspecialchars($demande['poste_recherche']) . '</td>';
+                                        echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . htmlspecialchars($demande['nombre_personnes']) . '</td>';
+                                        echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . $demande['description'] . '</td>';
+                                        echo '<td class="py-2 px-4 border-b dark:border-gray-700"><span class="py-1 px-3 rounded-full text-sm bg-yellow-200 text-yellow-800">' . htmlspecialchars($demande['statut']) . '</span></td>';
+                                        echo '<td class="py-2 px-4 border-b dark:border-gray-700">';
+                                        echo '<form action="traitement_demande_rh.php" method="POST" class="inline-block">';
+                                        echo '<input type="hidden" name="id_demande" value="' . $demande['id_demande'] . '">';
+                                        echo '<button type="submit" name="action" value="valider" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1 px-3 rounded-full text-sm transition-colors duration-300 mr-2">Valider</button>';
+                                        echo '<button type="submit" name="action" value="rejeter" class="bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-3 rounded-full text-sm transition-colors duration-300">Rejeter</button>';
+                                        echo '</form>';
+                                        echo '</td>';
+                                        echo '</tr>';
+                                    }
+                                } else {
+                                    echo '<tr><td colspan="5" class="py-4 text-center text-gray-500 dark:text-gray-400">Aucune demande en attente de validation.</td></tr>';
                                 }
-                            } else {
-                                echo '<tr><td colspan="5" class="py-4 text-center text-gray-500 dark:text-gray-400">Aucune demande en attente de validation.</td></tr>';
+                            } catch (PDOException $e) {
+                                echo '<tr><td colspan="5" class="py-4 text-center text-red-500 dark:text-red-400">Erreur lors de la récupération des demandes.</td></tr>';
                             }
-                        } catch (PDOException $e) {
-                            echo '<tr><td colspan="5" class="py-4 text-center text-red-500 dark:text-red-400">Erreur lors de la récupération des demandes.</td></tr>';
-                        }
-                        ?>
-                    </tbody>
-                </table>
-            </div>
+                            ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php elseif ($active_tab === 'candidatures'): ?>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Candidatures reçues</h2>
+                <div class="overflow-x-auto">
+                    <?php require_once 'candidatures_drh.php'; ?>
+                </div>
+
+            <?php endif; ?>
         </div>
     </div>
 </body>
