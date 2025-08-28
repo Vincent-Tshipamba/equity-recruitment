@@ -2,7 +2,7 @@
 require_once 'db.php';
 
 // On vérifie si l'utilisateur est connecté et s'il a le bon rôle
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true || $_SESSION['role'] == 'Directeur RH') {
     header('Location: login.php');
     exit();
 }
