@@ -1,3 +1,8 @@
+<?php
+// On inclut le fichier de connexion à la base de données
+require_once 'db.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -109,49 +114,47 @@
                 <p class="text-lg text-gray-600 mt-2">Rejoignez l'équipe d'Equity BCDC et construisez votre carrière.</p>
             </div>
 
-            <div class="flex flex-wrap -mx-4">
-                <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-                    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Responsable Marketing Digital</h2>
-                            <p class="text-gray-600">Recherche d'un responsable expérimenté pour notre département marketing. Poste basé à Kinshasa...</p>
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-sm text-gray-500">Publié le 27 août 2025</span>
-                                <a href="postuler.php" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
-                                    Postuler
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-                    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Développeur PHP Junior</h2>
-                            <p class="text-gray-600">Nous recherchons un développeur motivé pour renforcer notre équipe IT. Aucune expérience exigée...</p>
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-sm text-gray-500">Publié le 25 août 2025</span>
-                                <a href="postuler.php" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
-                                    Postuler
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-                    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Développeur PHP Senior</h2>
-                            <p class="text-gray-600">Nous recherchons un développeur expérimenté pour renforcer notre équipe IT. Expérience requise de 5 ans minimum...</p>
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-sm text-gray-500">Publié le 25 août 2025</span>
-                                <a href="postuler.php" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
-                                    Postuler
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex flex-wrap -mx-4 justify-center">
+                <?php
+                try {
+                    // On prépare et exécute la requête pour récupérer les annonces de la table 'annonce'
+                    $stmt = $pdo->prepare("SELECT * FROM annonce ORDER BY date_publication DESC");
+                    $stmt->execute();
+                    $annonces = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                    // On vérifie s'il y a des annonces à afficher
+                    if ($annonces) {
+                        // On boucle sur chaque annonce
+                        foreach ($annonces as $annonce) {
+                            // On utilise les données pour générer la carte
+                            echo '<div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">';
+                            echo '    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">';
+                            echo '        <div class="p-6">';
+                            echo '            <h2 class="text-2xl font-bold text-gray-800 mb-2">' . htmlspecialchars($annonce['titre']) . '</h2>';
+                            echo '            <p class="text-gray-600">' . $annonce['description'] . '</p>';
+                            echo '            <div class="mt-4 flex justify-between items-center">';
+                            echo '                <span class="text-sm text-gray-500">Publié le ' . date('d F Y', strtotime($annonce['date_publication'])) . '</span>';
+                            echo '                <a href="postuler.php?id=' . $annonce['id_demande'] . '" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">';
+                            echo '                    Postuler';
+                            echo '                </a>';
+                            echo '            </div>';
+                            echo '        </div>';
+                            echo '    </div>';
+                            echo '</div>';
+                        }
+                    } else {
+                        // Message si aucune annonce n'est disponible
+                        echo '<div class="w-full text-center py-12">';
+                        echo '<p class="text-xl text-gray-500">Aucune offre d\'emploi n\'est disponible pour le moment.</p>';
+                        echo '</div>';
+                    }
+                } catch (PDOException $e) {
+                    // En cas d'erreur de la base de données
+                    echo '<div class="w-full text-center py-12">';
+                    echo '<p class="text-red-500">Erreur lors de la récupération des offres d\'emploi. Veuillez réessayer plus tard.</p>';
+                    echo '</div>';
+                }
+                ?>
             </div>
         </div>
     </section>
