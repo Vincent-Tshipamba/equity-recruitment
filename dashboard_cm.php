@@ -46,7 +46,7 @@ if (isset($_SESSION['message_succes'])) {
 <body class="bg-gray-100 dark:bg-gray-900">
     <aside id="default-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0" aria-label="Sidebar">
         <div class="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
-            <a href="#" class="flex items-center ps-2.5 mb-5">
+            <a href="index.php" class="flex items-center ps-2.5 mb-5">
                 <img src="./images/equity-bank-logo-removebg-preview.png" class="h-14 me-3 sm:h-20" alt="Equity BCDC Logo" />
             </a>
             <ul class="space-y-2 font-medium">
@@ -105,15 +105,13 @@ if (isset($_SESSION['message_succes'])) {
                             if ($demandes) {
                                 foreach ($demandes as $demande) {
                                     echo '<tr class="dark:text-gray-200">';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . htmlspecialchars($demande['poste_recherche']) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . htmlspecialchars($demande['nombre_personnes']) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">' . nl2br(htmlspecialchars($demande['description'])) . '</td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center"><span class="py-1 px-3 rounded-full text-sm bg-blue-200 text-blue-800">' . htmlspecialchars($demande['statut']) . '</span></td>';
-                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700 text-center">';
-                                    echo '<form action="traitement_demande_cm.php" method="POST" class="inline-block">';
-                                    echo '<input type="hidden" name="id_demande" value="' . $demande['id_demande'] . '">';
-                                    echo '<button type="submit" name="action" value="publier" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded-full text-sm transition-colors duration-300">Publier l\'annonce</button>';
-                                    echo '</form>';
+                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . htmlspecialchars($demande['poste_recherche']) . '</td>';
+                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . htmlspecialchars($demande['nombre_personnes']) . '</td>';
+                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700">' . $demande['description'] . '</td>';
+                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700"><span class="py-1 px-3 rounded-full text-sm bg-blue-200 text-blue-800">' . htmlspecialchars($demande['statut']) . '</span></td>';
+                                    echo '<td class="py-2 px-4 border-b dark:border-gray-700">';
+                                    // Le bouton redirige maintenant vers un formulaire de rédaction
+                                    echo '<a href="formulaire_publication.php?id=' . $demande['id_demande'] . '" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded-full text-sm transition-colors duration-300">Publier l\'annonce</a>';
                                     echo '</td>';
                                     echo '</tr>';
                                 }
