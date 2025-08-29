@@ -1,3 +1,8 @@
+<?php
+// On inclut le fichier de connexion à la base de données
+require_once 'db.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,14 +14,13 @@
     <meta name="description" content="Site de présentation de l'Equity BCDC" />
     <meta name="keywords" content="" />
     <meta name="author" content="Vincent Tshipamba" />
-    <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" />
     <!--Replace with your tailwind.css once created-->
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet" />
     <!-- Define your gradient here - use online tools to find a gradient matching your branding-->
     <style>
         .gradient {
-            background: linear-gradient(90deg, #d53369 0%, #daae51 100%);
+            background: linear-gradient(90deg, #a12a2a 0%, #a12a2a 100%);
         }
     </style>
 </head>
@@ -49,7 +53,7 @@
                     </li>
                 </ul>
                 <a href="login.php">
-                    <button id="navAction" class="mx-auto lg:mx-0 bg-primary text-white font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                    <button id="navAction" class="mx-auto lg:mx-0 bg-[#a12a2a] text-white font-bold rounded-full mt-4 lg:mt-0 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                         Espace Agent
                     </button>
                 </a>
@@ -70,7 +74,7 @@
                 <p class="leading-normal text-2xl mb-8">
                     Votre partenaire de confiance pour des solutions financières innovantes.
                 </p>
-                <a href="#" class="bg-white hover:cursor-pointer text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                <a href="login.php" class="z-50 bg-white hover:cursor-pointer text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                     Vous êtes agent ? Accédez à votre espace
                 </a>
             </div>
@@ -110,49 +114,47 @@
                 <p class="text-lg text-gray-600 mt-2">Rejoignez l'équipe d'Equity BCDC et construisez votre carrière.</p>
             </div>
 
-            <div class="flex flex-wrap -mx-4">
-                <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-                    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Responsable Marketing Digital</h2>
-                            <p class="text-gray-600">Recherche d'un responsable expérimenté pour notre département marketing. Poste basé à Kinshasa...</p>
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-sm text-gray-500">Publié le 27 août 2025</span>
-                                <a href="postuler.php" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
-                                    Postuler
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-                    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Développeur PHP Junior</h2>
-                            <p class="text-gray-600">Nous recherchons un développeur motivé pour renforcer notre équipe IT. Aucune expérience exigée...</p>
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-sm text-gray-500">Publié le 25 août 2025</span>
-                                <a href="postuler.php" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
-                                    Postuler
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">
-                    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Développeur PHP Senior</h2>
-                            <p class="text-gray-600">Nous recherchons un développeur expérimenté pour renforcer notre équipe IT. Expérience requise de 5 ans minimum...</p>
-                            <div class="mt-4 flex justify-between items-center">
-                                <span class="text-sm text-gray-500">Publié le 25 août 2025</span>
-                                <a href="postuler.php" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
-                                    Postuler
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex flex-wrap -mx-4 justify-center">
+                <?php
+                try {
+                    // On prépare et exécute la requête pour récupérer les annonces de la table 'annonce'
+                    $stmt = $pdo->prepare("SELECT * FROM annonce ORDER BY date_publication DESC");
+                    $stmt->execute();
+                    $annonces = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                    // On vérifie s'il y a des annonces à afficher
+                    if ($annonces) {
+                        // On boucle sur chaque annonce
+                        foreach ($annonces as $annonce) {
+                            // On utilise les données pour générer la carte
+                            echo '<div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-8">';
+                            echo '    <div class="bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden transform transition hover:scale-105 duration-300">';
+                            echo '        <div class="p-6">';
+                            echo '            <h2 class="text-2xl font-bold text-gray-800 mb-2">' . htmlspecialchars($annonce['titre']) . '</h2>';
+                            echo '            <p class="text-gray-600">' . $annonce['description'] . '</p>';
+                            echo '            <div class="mt-4 flex justify-between items-center">';
+                            echo '                <span class="text-sm text-gray-500">Publié le ' . date('d F Y', strtotime($annonce['date_publication'])) . '</span>';
+                            echo '                <a href="postuler.php?id=' . $annonce['id_demande'] . '" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">';
+                            echo '                    Postuler';
+                            echo '                </a>';
+                            echo '            </div>';
+                            echo '        </div>';
+                            echo '    </div>';
+                            echo '</div>';
+                        }
+                    } else {
+                        // Message si aucune annonce n'est disponible
+                        echo '<div class="w-full text-center py-12">';
+                        echo '<p class="text-xl text-gray-500">Aucune offre d\'emploi n\'est disponible pour le moment.</p>';
+                        echo '</div>';
+                    }
+                } catch (PDOException $e) {
+                    // En cas d'erreur de la base de données
+                    echo '<div class="w-full text-center py-12">';
+                    echo '<p class="text-red-500">Erreur lors de la récupération des offres d\'emploi. Veuillez réessayer plus tard.</p>';
+                    echo '</div>';
+                }
+                ?>
             </div>
         </div>
     </section>
@@ -268,68 +270,61 @@
     <!-- Fin Section Call To Action -->
 
     <!-- Debut Section Footer -->
-    <footer class="bg-white">
-        <div class="container mx-auto px-8">
+    <footer class="bg-white px-6">
+        <div class="container mx-auto">
             <div class="w-full flex flex-col md:flex-row py-6">
                 <div class="flex-1 mb-6 text-black">
-                    <img src="./images/equity-bank-logo-removebg-preview.png" alt="Logo de l'Equity BCDC" class="w-30 h-20">
+                    <a class="no-underline hover:no-underline font-bold text-2xl lg:text-4xl text-black" href="#">
+                        <img src="./images/equity-bank-logo-removebg-preview.png" alt="Logo de l'Equity BCDC" class="w-30 h-20">
+                    </a>
                 </div>
                 <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Links</p>
+                    <p class="uppercase text-gray-500 md:mb-6">Liens Utiles</p>
                     <ul class="list-reset mb-6">
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">FAQ</a>
+                            <a href="index.php" class="no-underline hover:underline text-gray-800">Accueil</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Help</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Nos Services</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Support</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">A Propos</a>
                         </li>
                     </ul>
                 </div>
                 <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Legal</p>
+                    <p class="uppercase text-gray-500 md:mb-6">Entreprise</p>
                     <ul class="list-reset mb-6">
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Terms</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Carrières</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Privacy</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Presse</a>
+                        </li>
+                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+                            <a href="#" class="no-underline hover:underline text-gray-800">Contact</a>
                         </li>
                     </ul>
                 </div>
                 <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Social</p>
+                    <p class="uppercase text-gray-500 md:mb-6">Réseaux Sociaux</p>
                     <ul class="list-reset mb-6">
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Facebook</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Facebook</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Linkedin</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">LinkedIn</a>
                         </li>
                         <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Twitter</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="flex-1">
-                    <p class="uppercase text-gray-500 md:mb-6">Company</p>
-                    <ul class="list-reset mb-6">
-                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Official Blog</a>
-                        </li>
-                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">About Us</a>
-                        </li>
-                        <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                            <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">Contact</a>
+                            <a href="#" class="no-underline hover:underline text-gray-800">Twitter</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </div>
-        <a href="https://www.freepik.com/free-photos-vectors/background" class="text-gray-500">Background vector created by freepik - www.freepik.com</a>
+        <div class="text-center py-4 text-gray-500">
+            <p>© 2025 Equity BCDC. Tous droits réservés.</p>
+        </div>
     </footer>
     <!-- Fin Section Footer -->
 
